@@ -9,7 +9,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/api/emails", tags=["emails"])
+router = APIRouter(prefix="/api/v1/emails", tags=["emails"])
 
 
 @router.post("/generate", response_model=EmailResponse, status_code=201)

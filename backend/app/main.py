@@ -127,16 +127,17 @@ async def status():
     }
 
 
-# ---- API Routes (to be implemented) ----
+# ---- API Routes ----
 
-# Future route structure:
-# from app.api import auth, search, rag, emails, companies
-# 
-# app.include_router(auth.router, prefix="/api/v1", tags=["auth"])
-# app.include_router(search.router, prefix="/api/v1", tags=["search"])  
-# app.include_router(rag.router, prefix="/api/v1", tags=["rag"])
-# app.include_router(emails.router, prefix="/api/v1", tags=["emails"])
-# app.include_router(companies.router, prefix="/api/v1", tags=["companies"])
+# Import all route modules
+from app.api.routes import auth, companies, emails, rag, models
+
+# Register routers
+app.include_router(auth.router)
+app.include_router(companies.router)
+app.include_router(emails.router)
+app.include_router(rag.router)
+app.include_router(models.router)
 
 
 # ---- Error Handlers ----

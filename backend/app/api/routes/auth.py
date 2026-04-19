@@ -10,7 +10,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/api/auth", tags=["auth"])
+router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 
 
 @router.post("/signup", response_model=TokenResponse, status_code=201)
@@ -29,10 +29,7 @@ def signup(user_data: UserCreate, db: Session = Depends(get_db)):
     db_user = User(
         email=user_data.email,
         password_hash=hashed_password,
-        first_name=user_data.first_name,
-        last_name=user_data.last_name,
-        phone=user_data.phone,
-        linkedin_url=user_data.linkedin_url
+        full_name=f"{user_data.first_name} {user_data.last_name}" if hasattr(user_data, 'first_name') else user_data.email.split('@')[0]
     )
     
     db.add(db_user)

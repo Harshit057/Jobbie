@@ -1,16 +1,16 @@
+"""Company search and management routes."""
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import and_, or_
 from app.core.database import get_db
-from app.core.models import Company, CompanyMatch
-from app.core.schemas import CompanyResponse, CompanySearchRequest
+from app.core.models import Company, CompanyInteraction
 from app.core.jwt import get_current_user
 import logging
-from typing import List
+from typing import Optional
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/api/companies", tags=["companies"])
+router = APIRouter(prefix="/api/v1/companies", tags=["companies"])
 
 
 @router.post("/search", status_code=200)
