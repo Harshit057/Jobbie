@@ -1,17 +1,6 @@
-# Jobbie AI - Custom AI-Powered Job Outreach Engine
+# OutreachAI - AI-Powered Job Outreach Engine
 
-A full-stack SaaS application with **custom backend AI models** (RAG, embeddings, ranking) that helps job seekers find companies and send personalized cold emails. Built with Next.js, FastAPI, PostgreSQL, and real machine learning—no external AI APIs.
-
-**Status:** Phase 5 Implementation ✅ | 35% Complete
-
-## Key Highlights
-
-🎯 **Custom AI Backend** - Built from scratch with FAISS vectors, sentence-transformers, and fine-tuning pipelines  
-🚀 **Full RAG System** - Retrieval, reranking, and generation for intelligent email composition  
-💾 **PostgreSQL + Vector DB** - Hybrid search combining SQL and semantic search  
-📊 **Real-time Analytics** - Email tracking, response monitoring, and performance metrics  
-🔐 **Secure Auth** - JWT-based authentication with resume management  
-📱 **Responsive Design** - Modern Next.js frontend with Tailwind CSS & shadcn/ui
+A modern SaaS application that helps job seekers find companies and send personalized cold emails with AI assistance.
 
 ## Features
 
@@ -47,261 +36,186 @@ A full-stack SaaS application with **custom backend AI models** (RAG, embeddings
 
 ## Tech Stack
 
-**Frontend:**
-- Next.js 16, React 19, TypeScript
-- Tailwind CSS 4, shadcn/ui components
-- Lucide React icons
-- Responsive, dark mode ready
+### Frontend
+- **Framework**: Next.js 16, React 19, TypeScript
+- **Styling**: Tailwind CSS 4, shadcn/ui components
+- **Icons**: Lucide React
+- **Auth**: Custom session-based authentication
+- **HTTP Client**: Fetch API with custom hooks
 
-**Backend:**
-- FastAPI with async support
-- PostgreSQL with SQLAlchemy ORM
-- FAISS vector database
-- Sentence Transformers for embeddings
-- Docker & Docker Compose
+### Backend
+- **Framework**: FastAPI (Python)
+- **Database**: PostgreSQL with SQLAlchemy ORM
+- **AI/ML**: 
+  - Sentence Transformers (embeddings)
+  - FAISS (vector search)
+  - Fine-tuned LLMs for email generation
+- **API**: REST endpoints with JWT authentication
+- **Async**: Celery for background tasks
+- **Cache**: Redis for performance optimization
 
-**AI/ML Components:**
-- Custom embedding models
-- Learning-to-rank reranking
-- RAG pipeline (Retriever → Reranker → Generator)
-- Fine-tuning infrastructure
-
-**Infrastructure:**
-- JWT authentication
-- Redis caching ready
-- Celery async tasks ready
-- Alembic database migrations
-
-## Recent Additions - Phase 5 Implementation ✨
-
-### Backend API Routes & Services
-- **Authentication Endpoints** - User registration, login, token refresh
-- **Company Management** - Search, filter, fetch company data with embeddings
-- **Email Generation** - RAG-powered personalized email composition
-- **Model Management** - Endpoints for embeddings, rankings, predictions
-- **RAG Endpoints** - Retrieval, reranking, and generation pipelines
-
-### Core Backend Infrastructure
-- **Database Layer** - SQLAlchemy models for users, companies, jobs, emails, embeddings
-- **Vector Search** - FAISS-based semantic search with metadata tracking
-- **Embeddings** - Sentence transformers for text vectorization
-- **Reranking** - Learning-to-rank models for improving search precision
-- **Email Generation** - Template-based and LLM-powered email composition
-- **RAG Orchestrator** - Coordinates retriever → reranker → generator pipeline
-
-### API Dependencies & Utilities
-- **Dependency Injection** - FastAPI dependencies for auth, database, models
-- **Request/Response Schemas** - Pydantic models for type safety
-- **Error Handling** - Proper HTTP exception handling
-- **Async Support** - Non-blocking database and model operations
-
-### Database & Initialization
-- **12 SQLAlchemy Models** - Users, Companies, JobPostings, Emails, Embeddings, Training Data, Models, Metrics
-- **PostgreSQL Integration** - Full ORM with relationships and constraints
-- **Migration Ready** - Alembic setup for schema versioning
-- **Seeding Scripts** - Initialize database with sample data
+### Infrastructure
+- **Containerization**: Docker & Docker Compose
+- **Database**: PostgreSQL with vector support
+- **Deployment**: Production-ready setup
 
 ## Project Structure
 
 ```
-jobbie/
-├── frontend/                    # Next.js Frontend
-│   ├── app/
-│   │   ├── api/                # Frontend API routes
-│   │   ├── auth/               # Auth pages (login, signup)
-│   │   ├── dashboard/          # Main dashboard
-│   │   ├── emails/             # Email management
-│   │   ├── onboarding/         # Signup flow
-│   │   ├── search/             # Company search
-│   │   ├── settings/           # User settings
-│   │   ├── layout.tsx          # Root layout
-│   │   └── page.tsx            # Landing page
-│   ├── components/
-│   │   ├── ui/                 # shadcn/ui components
-│   │   ├── layout/             # Header, Sidebar
-│   │   ├── dashboard/          # Dashboard components
-│   │   ├── emails/             # Email components
-│   │   └── search/             # Search components
-│   ├── hooks/                  # Custom React hooks
-│   ├── lib/                    # Utils, validation, constants
-│   ├── package.json
-│   └── tsconfig.json
-│
-├── backend/                     # FastAPI Backend
-│   ├── app/
-│   │   ├── main.py             # FastAPI application entry
-│   │   ├── api/                # REST endpoints
-│   │   │   ├── auth.py         # Authentication routes
-│   │   │   ├── companies.py    # Company search routes
-│   │   │   ├── emails.py       # Email management routes
-│   │   │   ├── rag.py          # RAG pipeline routes
-│   │   │   ├── models.py       # Model inference routes
-│   │   │   └── dependencies.py # FastAPI dependencies
-│   │   ├── core/
-│   │   │   ├── config.py       # Settings & environment
-│   │   │   ├── database.py     # PostgreSQL connection
-│   │   │   ├── models.py       # SQLAlchemy ORM models (12 tables)
-│   │   │   ├── schemas.py      # Pydantic request/response schemas
-│   │   │   ├── jwt.py          # JWT token handling
-│   │   │   └── vector_db.py    # FAISS vector database
-│   │   ├── models/
-│   │   │   ├── embedder.py     # Sentence transformer embeddings
-│   │   │   ├── ranker.py       # Learning-to-rank models
-│   │   │   └── llm.py          # LLM wrapper for email generation
-│   │   ├── rag/
-│   │   │   ├── retriever.py    # Vector similarity search
-│   │   │   ├── reranker.py     # ML-based reranking
-│   │   │   ├── generator.py    # Email generation (template & LLM)
-│   │   │   └── orchestrator.py # RAG pipeline coordination
-│   │   ├── training/           # Model training pipelines
-│   │   ├── automation/         # Scheduling & async workers
-│   │   ├── utils/              # Logging, validation
-│   │   └── __init__.py
-│   ├── scripts/
-│   │   ├── init_db.py          # Database initialization
-│   │   ├── ingest_data.py      # Data loading & embedding
-│   │   ├── train_models.py     # Model fine-tuning
-│   │   └── evaluate.py         # Performance evaluation
-│   ├── alembic/                # Database migrations
-│   ├── tests/                  # Test suite
-│   ├── requirements.txt        # Python dependencies
-│   ├── .env.example            # Environment variables template
-│   ├── Dockerfile              # Docker image definition
-│   └── docker-compose.yml      # Local dev environment
-│
-├── api-gateway/                # API Gateway docs
-│   └── API_CONTRACT.md         # API specifications
-│
-├── ARCHITECTURE.md             # Detailed system architecture
-├── IMPLEMENTATION_SUMMARY.md   # Phase implementation status
-├── ROADMAP_CHECKLIST.md        # Project roadmap & checklist
-├── GETTING_STARTED.md          # Quick start guide
-├── README.md                   # This file
-├── package.json                # Root workspace config
-├── pnpm-lock.yaml              # Dependency lock file
-└── .git/                       # Version control
+├── app/
+│   ├── api/              # API routes
+│   ├── auth/            # Authentication pages
+│   ├── dashboard/       # Main dashboard
+│   ├── emails/          # Email management
+│   ├── onboarding/      # Signup flow
+│   ├── search/          # Company search
+│   ├── settings/        # User settings
+│   ├── layout.tsx       # Root layout
+│   ├── page.tsx         # Landing page
+│   └── globals.css      # Global styles
+├── components/
+│   ├── layout/          # Layout components
+│   ├── dashboard/       # Dashboard components
+│   ├── emails/          # Email components
+│   └── ui/              # shadcn/ui components
+├── hooks/               # Custom React hooks
+├── lib/                 # Utilities and helpers
+└── scripts/             # Database scripts
 ```
 
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+ & pnpm (Frontend)
-- Python 3.10+ (Backend)
-- PostgreSQL 14+ (Database)
-- Optional: Docker & Docker Compose
+- Node.js 18+
+- npm or pnpm
+- Python 3.10+
+- PostgreSQL 14+
+- Docker & Docker Compose (for containerized setup)
 
-### Frontend Setup
+### Installation
 
+#### Frontend Setup
+1. Navigate to the frontend directory:
 ```bash
-# Navigate to frontend directory
 cd frontend
+```
 
-# Install dependencies
+2. Install dependencies:
+```bash
 pnpm install
+```
 
-# Create .env.local with API endpoints
-# API_URL=http://localhost:8000
-
-# Run development server
+3. Run the development server:
+```bash
 pnpm dev
 ```
 
-Frontend runs at `http://localhost:3000`
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-### Backend Setup
-
+#### Backend Setup
+1. Navigate to the backend directory:
 ```bash
-# Navigate to backend directory
 cd backend
+```
 
-# Create virtual environment
-python -m venv venv
-venv/Scripts/activate  # Windows
-source venv/bin/activate  # Mac/Linux
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure environment
+2. Create a `.env` file from the example:
+```bash
 cp .env.example .env
-# Edit .env with your PostgreSQL URL and settings
-
-# Initialize database
-python scripts/init_db.py
-
-# Optional: Ingest sample data and train models (takes 2-3 minutes)
-python scripts/ingest_data.py
-python scripts/train_models.py
-
-# Start backend server
-uvicorn app.main:app --reload
 ```
 
-Backend API runs at `http://localhost:8000`  
-API Documentation at `http://localhost:8000/docs` (Swagger UI)
-
-### Docker Setup
-
+3. Install Python dependencies:
 ```bash
-# Build and run with Docker Compose (includes PostgreSQL + FastAPI)
-cd backend
-docker-compose up --build
-
-# Frontend still needs to run locally
-cd frontend
-pnpm dev
+pip install -r requirements.txt
 ```
 
-## Frontend Pages
+4. Initialize the database:
+```bash
+python -m scripts.init_db
+```
+
+5. Run the FastAPI server:
+```bash
+uvicorn app.main:app --reload --port 8000
+```
+
+6. API documentation available at [http://localhost:8000/docs](http://localhost:8000/docs)
+
+#### Docker Setup
+```bash
+docker-compose up -d
+```
+
+## Pages
 
 1. **Landing Page** (`/`) - Marketing landing page with features and CTA
-2. **Sign Up** (`/auth/signup`) - User registration with email verification
+2. **Sign Up** (`/auth/signup`) - User registration
 3. **Login** (`/auth/login`) - User authentication
 4. **Resume Upload** (`/onboarding/resume`) - Upload resume for AI analysis
 5. **Preferences** (`/onboarding/preferences`) - Set job search preferences
-6. **Dashboard** (`/dashboard`) - Main application dashboard with stats
-7. **Company Search** (`/search`) - Find and filter companies with AI ranking
-8. **Email Preview** (`/emails/preview`) - Preview AI-generated personalized emails
-9. **Settings** (`/settings`) - User account settings and preferences
+6. **Dashboard** (`/dashboard`) - Main application dashboard
+7. **Company Search** (`/search`) - Find and filter companies
+8. **Email Preview** (`/emails/preview`) - Preview AI-generated emails
 
-## Backend API Endpoints
+## 🚀 Implementation Status
 
-### Authentication
-- `POST /api/auth/signup` - User registration
-- `POST /api/auth/login` - User login
-- `POST /api/auth/refresh` - Refresh JWT token
-- `POST /api/auth/logout` - User logout
+### ✅ Phase 2: Full Backend API & RAG Integration (COMPLETE)
 
-### Companies
-- `GET /api/companies/search` - Search companies with filters
-- `GET /api/companies/{id}` - Get company details
-- `GET /api/companies/{id}/embeddings` - Get company embeddings
-- `POST /api/companies/bulk` - Bulk ingest companies
+#### Backend Core Infrastructure
+- ✅ **Database Layer** - Complete PostgreSQL schema with 12 SQLAlchemy models
+- ✅ **Vector Database** - FAISS integration for semantic search
+- ✅ **Embedding Models** - Sentence transformers for job/company embeddings
+- ✅ **Configuration** - 50+ environment variables with sensible defaults
 
-### Emails
-- `POST /api/emails/generate` - Generate personalized email
-- `GET /api/emails/history` - Get email history
-- `POST /api/emails/send` - Send email campaign
-- `GET /api/emails/{id}/tracking` - Get email tracking data
+#### API Endpoints Implemented
+- **Auth API** (`/api/v1/auth`)
+  - POST `/signup` - User registration
+  - POST `/login` - User authentication
+  - POST `/logout` - User logout
+  - GET `/me` - Current user info
 
-### RAG Pipeline
-- `POST /api/rag/retrieve` - Retrieve relevant company context
-- `POST /api/rag/rerank` - Rerank retrieved results
-- `POST /api/rag/generate` - Generate email using RAG
-- `POST /api/rag/full` - Full RAG pipeline (retrieve + rerank + generate)
+- **Companies API** (`/api/v1/companies`)
+  - POST `/search` - Search companies with filters
+  - GET `/{company_id}` - Get company details
+  - POST `/{company_id}/interactions` - Track interactions
 
-### Models
-- `POST /api/models/embed` - Create embeddings
-- `POST /api/models/rank` - Rank items using ranking model
-- `POST /api/models/predict` - Generic model prediction
+- **RAG Pipeline API** (`/api/v1/rag`)
+  - POST `/generate` - Generate emails using RAG
+  - POST `/search` - Semantic company search
+  - POST `/feedback` - Provide email feedback
 
-## Documentation
+- **Email Management API** (`/api/v1/emails`)
+  - POST `/generate` - Generate personalized email
+  - POST `/send` - Send email
+  - GET `/{email_id}` - Get email details
+  - PUT `/{email_id}` - Update draft email
 
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** - Detailed system design, components, and data flow
-- **[IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md)** - Phase-by-phase implementation status
-- **[ROADMAP_CHECKLIST.md](ROADMAP_CHECKLIST.md)** - Project roadmap and feature checklist
-- **[GETTING_STARTED.md](GETTING_STARTED.md)** - Quick start guide
-- **[api-gateway/API_CONTRACT.md](api-gateway/API_CONTRACT.md)** - API specifications and contracts
+- **Model Status API** (`/api/v1/models`)
+  - GET `/status` - Get model status
+  - GET `/metrics` - Get performance metrics
+  - POST `/retrain` - Trigger retraining
+  - GET `/versions` - Get model versions
+
+#### RAG Components
+- ✅ **Retriever** - Multi-index semantic search with FAISS
+- ✅ **Reranker** - ML-based ranking for precision optimization
+- ✅ **Generator** - Template and LLM-based email generation
+- ✅ **Orchestrator** - Coordinate entire RAG pipeline
+
+#### Automation Scripts
+- ✅ `scripts/init_db.py` - Database initialization and seeding
+- ✅ `scripts/ingest_data.py` - Data loading and embedding creation
+- ✅ `scripts/train_models.py` - Model fine-tuning pipeline
+
+### 📊 Architecture
+
+For detailed architecture documentation, see [ARCHITECTURE.md](./ARCHITECTURE.md)
+
+The system is built with a custom AI backend that includes:
+- Embedding-based semantic search
+- Learning-to-rank models for relevance
+- Fine-tuned LLMs for personalized email generation
+- Comprehensive vector database with FAISS
+- PostgreSQL for structured data management
 9. **Sent Emails** (`/emails`) - Track sent emails and responses
 10. **Settings** (`/settings`) - User account and app settings
 
